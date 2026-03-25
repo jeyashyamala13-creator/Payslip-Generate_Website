@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Payslip</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+  position:sticky;
+  top:0;
+  background:#dfe6ff;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 20px;
+  z-index:1000;
+}
+
+.logo img{
+  height:40px;
+}
+
+.menu{
+  display:flex;
+  gap:15px;
+}
+
+.menu a{
+  padding:8px 15px;
+  border-radius:8px;
+  text-decoration:none;
+  color:#333;
+  transition:0.3s;
+}
+
+.menu a:hover,
+.menu a.active{
+  background:#2F5BEA;
+  color:#fff;
+}
+
+.actions button{
+  padding:8px 18px;
+  border-radius:20px;
+  border:none;
+  cursor:pointer;
+  margin-left:10px;
+}
+
+.login{
+  border:1px solid #2F5BEA;
+  background:#fff;
+}
+
+.register{
+  background:#2F5BEA;
+  color:#fff;
+}
+
+.login:hover{
+  background:#2F5BEA;
+  color:#fff;
+}
+
+.register:hover{
+  background:#1d47c9;
+}
+
+/* HAMBURGER */
+.hamburger{
+  display:none;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* MOBILE NAV */
+@media(max-width:768px){
+  .menu{
+    position:absolute;
+    top:60px;
+    left:0;
+    width:100%;
+    background:#dfe6ff;
+    flex-direction:column;
+    display:none;
+    padding:20px;
+  }
+
+  .menu.show{
+    display:flex;
+  }
+
+  .actions{
+    display:none;
+  }
+
+  .hamburger{
+    display:block;
+  }
+}
+
+/* ================= POPUP ================= */
+/* POPUP */
+.popup{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+
+  display:none;
+
+  /* 🔥 IMPORTANT */
+  justify-content:center;
+  align-items:center;
+
+  z-index:2000;
+}
+
+/* SHOW CLASS */
+.popup.show{
+  display:flex;
+}
+
+.popup-content p{
+  font-size:12px;
+  color:#888;
+  margin:15px 0;
+  letter-spacing:1px;
+}
+
+.popup-content{
+  background:linear-gradient(#cfd6ec,#aab3d1);
+  padding:25px;
+  border-radius:15px;
+  width:320px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+.popup input{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:20px;
+  border:none;
+}
+
+.popup button{
+  width:100%;
+  padding:10px;
+  background:#2F5BEA;
+  color:white;
+  border:none;
+  border-radius:20px;
+}
+
+.switch{
+  margin-top:10px;
+  font-size:14px;
+}
+
+.switch span{
+  color:red;
+  cursor:pointer;
+}
+
+.social img{
+  width:18px !important;
+  height:18px;
+}
+
+/* SOCIAL FIX */
+.social{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-top:15px;
+}
+
+.social button{
+  width:auto !important; /* 🔥 override */
+  padding:10px 20px;
+  border-radius:25px;
+  background:#2F5BEA;
+  color:#fff;
+
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  box-shadow:0 5px 10px rgba(0,0,0,0.2);
+  transition:0.3s;
+}
+
+.social button:hover{
+  transform:translateY(-2px);
+}
+
+body{
+  font-family:Arial;
+  background:#f5f5f5;
+  margin:0;
+}
+
+/* HEADER */
+.header{
+  text-align:center;
+  padding:20px;
+}
+
+.header p{
+  font-size:14px;
+  color:#555;
+}
+
+.header h2{
+  color:#2F5BEA;
+  margin-top:10px;
+}
+
+/* CONTAINER */
+.container{
+  width:80%;
+  margin:auto;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+
+/* CARD */
+.card{
+  background:#fff;
+  border:1px solid #ccc;
+  padding:15px;
+  text-align:center;
+}
+
+/* IMAGE */
+.card img{
+  width:100%;
+  height:420px;
+  object-fit:contain;
+  cursor:pointer;
+}
+
+/* TITLE */
+.card p{
+  margin:10px 0;
+  font-weight:bold;
+}
+
+/* BUTTONS */
+.btns button{
+  padding:5px 14px;
+  margin:4px;
+  border:1px solid #2F5BEA;
+  background:#2F5BEA;
+  color:#fff;
+  cursor:pointer;
+  font-size:13px;
+  border-radius:4px;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+
+/* ICON */
+.btns button i{
+  font-size:14px;
+}
+
+/* HOVER */
+.btns button:hover{
+  background:#1d47c9;
+  border-color:#1d47c9;
+}
+
+/* POPUP */
+.popup{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.9);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  box-sizing:border-box;
+}
+
+.popup img{
+  max-width:100%;
+  max-height:100%;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  border-radius:8px;
+  box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+.popup{
+  overflow:auto;
+}
+
+/* TEXT SECTION */
+.text-section{
+  width:80%;
+  margin:40px auto;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.text-section h3{
+  margin-bottom:10px;
+}
+
+.text-section ul{
+  margin-left:20px;
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+  background:#3b2f8f;
+  padding:50px 80px;
+  color:#ff7b7b;
+}
+
+/* CONTAINER */
+.footer-container{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:40px;
+}
+
+/* LOGO */
+.logo img{
+  width:150px;
+}
+
+/* LIST */
+.footer-col ul{
+  list-style:none;
+}
+
+.footer-col ul li{
+  margin:8px 0;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+/* HOVER */
+.footer-col ul li:hover{
+  color:#fff;
+  transform:translateX(5px);
+}
+
+/* HEADINGS */
+.footer-col h3{
+  margin-bottom:10px;
+  color:#ff7b7b;
+}
+
+/* TEXT */
+.footer-col p{
+  color:#ffb3b3;
+  font-size:14px;
+}
+
+/* CENTER ALIGN */
+.center{
+  text-align:center;
+}
+
+/* SOCIAL ICONS */
+.social-icons{
+  margin-top:15px;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+}
+
+.social-icons i{
+  font-size:22px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+/* HOVER EFFECT 🔥 */
+.social-icons i:hover{
+  color:#fff;
+  transform:scale(1.2);
+}
+
+/* FOOTER MOBILE */
+@media(max-width:768px){
+  .footer-container{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+}
+
+@media(max-width:1024px){
+  .footer-container{
+    grid-template-columns:repeat(2,1fr);
+    text-align:center;
+  }
+}
+
+@media(max-width:600px){
+  .footer{
+    padding:40px 20px;
+  }
+
+  .footer-container{
+    grid-template-columns:1fr;
+
+
+  .card img{
+    height:350px;
+  }
+}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+  .container{
+    width:95%;
+  }
+
+  .grid{
+    grid-template-columns:1fr; /* 🔥 1 column */
+  }
+
+  .card img{
+    height:280px;
+  }
+
+  .header h2{
+    font-size:18px;
+  }
+
+  .header p{
+    font-size:13px;
+  }
+
+  .text-section{
+    width:95%;
+    font-size:13px;
+  }
+
+  .popup img{
+    width:90%;
+  }
+}
+
+/* SMALL MOBILE */
+@media(max-width:480px){
+
+  .card img{
+    height:240px;
+  }
+
+  .btns button{
+    font-size:12px;
+    padding:4px 8px;
+  }
+
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+  <!-- LOGO -->
+<div class="logo" onclick="goHome()">
+  <img src="images/logo_Payslip.png" alt="logo">
+</div>
+
+<!-- MENU -->
+<div class="menu" id="menu">
+  <a href="index.html">Home</a>
+  <a href="generator.html">Generator</a>
+  <a href="template.html">Template</a>
+  <a href="calculator.html">Calculator</a>
+  <a href="pricing.html">Pricing</a>
+</div>
+
+    <!-- Mobile buttons
+    <button class="login" onclick="openLogin()">Login</button>
+    <button class="register" onclick="openRegister()">Register</button>
+  </div> -->
+
+  <!-- ACTIONS (ONLY ONE TIME) -->
+<div class="actions">
+  <button class="login" onclick="openLogin()">Login</button>
+  <button class="register" onclick="openRegister()">Register</button>
+</div>
+
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+</div>
+
+<!-- LOGIN POPUP -->
+<div class="popup" id="loginPopup" onclick="outsideClick(event,'loginPopup')">
+  <div class="popup-content">
+    <h2>LOGIN</h2>
+
+    <input type="text" placeholder="Full Name">
+    <input type="password" placeholder="Password">
+
+    <button onclick="login()">LOGIN</button>
+
+    <p>OR CONTINUE</p>
+
+    <div class="social">
+      <button>
+        <img src="https://cdn-icons-png.flaticon.com/512/300/300221.png">
+        Google
+      </button>
+
+      <button>
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+        Facebook
+      </button>
+    </div>
+
+    <div class="switch">
+      Create account? <span onclick="switchToRegister()">Register Now</span>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER POPUP -->
+<div class="popup" id="registerPopup" onclick="outsideClick(event,'registerPopup')">
+  <div class="popup-content">
+    <h2>REGISTER</h2>
+
+    <input type="text" placeholder="Full Name">
+    <input type="password" placeholder="Password">
+    <input type="password" placeholder="Confirm Password">
+
+    <button onclick="register()">REGISTER</button>
+
+    <p>OR CONTINUE</p>
+
+    <div class="social">
+      <button>
+        <img src="https://cdn-icons-png.flaticon.com/512/300/300221.png">
+        Google
+      </button>
+
+      <button>
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+        Facebook
+      </button>
+    </div>
+
+    <div class="switch">
+      Already have account? <span onclick="switchToLogin()">Log In</span>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <p>
+    Payslip or salary slip is a document record that employers give to employees each time they receive their earnings. The payslip mainly informs the employee of the gross pay, deductions done and the remaining net pay. The payslip also provides evidence of earnings and proof of employment.Paysliper suits different users given its custom layout styling, dynamic texts and fields that can fulfil their different needs. A company will choose that which meets their needs in relation to the items entered in the respective fields, presentability or even their style and preference.
+
+  </p>
+
+  <h2>Download or Generate Sample Payslip Template</h2>
+</div>
+
+<div class="container">
+
+<div class="grid">
+
+<!-- ROW 1 -->
+<div class="card">
+  <img src="images/grid1.webp" onclick="showImage(this)">
+  <p>Grid #1</p>
+  <div class="btns">
+   <button>
+  <i class="fa-solid fa-file-word"></i> Word
+</button>
+
+<button>
+  <i class="fa-solid fa-file-excel"></i> Excel
+</button>
+  </div>
+</div>
+
+<div class="card">
+  <img src="images/grid2.webp" onclick="showImage(this)">
+  <p>Grid #2</p>
+  <div class="btns">
+    <button>
+  <i class="fa-solid fa-file-word"></i> Word
+</button>
+
+<button>
+  <i class="fa-solid fa-file-excel"></i> Excel
+</button>
+  </div>
+</div>
+
+<!-- ROW 2 -->
+<div class="card">
+  <img src="images/grid3.webp" onclick="showImage(this)">
+  <p>Grid #3</p>
+  <div class="btns">
+    <button>
+  <i class="fa-solid fa-file-word"></i> Word
+</button>
+
+<button>
+  <i class="fa-solid fa-file-excel"></i> Excel
+</button>
+  </div>
+</div>
+
+<div class="card">
+  <img src="images/grid4.webp" onclick="showImage(this)">
+  <p>Grid #4</p>
+  <div class="btns">
+    <button>
+  <i class="fa-solid fa-file-word"></i> Word
+</button>
+
+<button>
+  <i class="fa-solid fa-file-excel"></i> Excel
+</button>
+  </div>
+</div>
+
+<!-- ROW 3 -->
+<div class="card">
+  <img src="images/grid5.webp" onclick="showImage(this)">
+  <p>Grid #5</p>
+  <div class="btns">
+    <button>
+  <i class="fa-solid fa-file-word"></i> Word
+</button>
+
+<button>
+  <i class="fa-solid fa-file-excel"></i> Excel
+</button>
+  </div>
+</div>
+
+<div class="card">
+  <img src="images/list1.webp" onclick="showImage(this)">
+  <p>Grid #6</p>
+  <div class="btns">
+    <button>
+  <i class="fa-solid fa-file-word"></i> Word
+</button>
+
+<button>
+  <i class="fa-solid fa-file-excel"></i> Excel
+</button>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- IMAGE POPUP -->
+<div class="popup" id="popup" onclick="this.style.display='none'">
+  <img id="popupImg">
+</div>
+
+<!-- TEXT SECTION -->
+<div class="text-section">
+
+<h3>Main Sections of Payslip</h3>
+
+<p><b>Header:</b> The header section can have the details contains title, company name and company address
+Employee / Payslip Info
+It contains employee details and payslip details</p>
+
+<p><b>Employee Information:</b> Includes employee name, designation, and department details.</p>
+
+<p><b>Earnings Components:</b></p>
+<ul>
+  <li><b>Basic Salary:</b>Basic salary is the amount of money agreed upon by an employer and employee. It includes the amount an employee receives before any extras are added or payments deducted. The total amount comprises the take-home pay. It excludes dividends, benefits, overtime pay, or any other potential reward from an employer.</li>
+  <li><b>House Rent Allowance (HRA):</b>House Rent Allowance is a component of an employee's salary that is provided to cover the cost of renting a house or apartment.</li>
+  <li><b>Incentives and Bonuses:</b> These are additional monetary rewards given to employees for their performance or achievements.</li>
+  <li><b>Special Allowances:</b> These are specific allowances provided to employees for particular purposes, such as travel allowance or meal allowance.</li>
+</ul>
+
+<p><b>Deductions:</b></p>
+<ul>
+  <li><b>Provident Fund (PF):</b> Provident Fund is a retirement savings scheme where both the employer and employee contribute a certain percentage of the basic salary.</li>
+  <li><b>Professional Tax:</b> Professional Tax is a state-level tax levied on individuals employed in the private sector.</li>
+  <li><b>Loan Deductions:</b> These are deductions made from an employee's salary to repay loans taken from the employer or other financial institutions.</li>
+</ul>
+
+<p><b>EPF:</b> The Employee Provident Fund is a retirement savings plan into which workers of a company make monthly contributions equal to a modest percentage of their basic salary. In the same vein, the employer equally contributes to the plan on their employees' behalf, as explained above.</p>
+<p><b>Income tax:</b>  Individual and company income are subject to income tax, which is a kind of tax imposed by governments on the revenue produced by companies and people within their jurisdiction.</p>
+<p><b>Superannuation / Pension:</b> Superannuation is a mandatory system where a person's employer contributes money to a super fund on their behalf to be financially supported after they leave the job.</p>
+
+<p><b>Footer:</b></p>
+<ul>
+  <li>Net Pay amount In words.</li>
+  <li>Employer Signature and Employee Signature.</li>
+  <li>Footer Text.</li>
+</ul>
+
+</div>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- LOGO + LINKS -->
+    <div class="footer-col">
+      <div class="logo">
+        <img src="images/logo_Payslip.png">
+      </div>
+
+      <ul>
+        <li>Generator</li>
+        <li>Template</li>
+        <li>Calculator</li>
+        <li>Pricing</li>
+        <li>Guide</li>
+      </ul>
+    </div>
+
+    <!-- TERMS -->
+    <div class="footer-col">
+      <ul>
+        <li>Terms of Services</li>
+        <li>Privacy Policy</li>
+        <li>Disclaimer</li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <ul>
+        <li>Contact Us</li>
+        <li>Android App</li>
+        <li>iOS App</li>
+        <li>Changelog</li>
+      </ul>
+    </div>
+
+    <!-- EMAIL -->
+    <div class="footer-col center">
+      <h3>Email</h3>
+      <p>payslip@gmail.com</p>
+    </div>
+
+    <!-- ADDRESS + SOCIAL -->
+    <div class="footer-col center">
+      <h3>Address</h3>
+      <p>
+        123, east street, sd mahal<br>
+        First floor, chennai 0001<br>
+        6352419874
+      </p>
+
+      <h3>Social</h3>
+
+      <div class="social-icons">
+        <i class="fa-brands fa-facebook-f"></i>
+        <i class="fa-brands fa-x-twitter"></i>
+        <i class="fa-brands fa-youtube"></i>
+        <i class="fa-brands fa-instagram"></i>
+      </div>
+    </div>
+
+  </div>
+
+</footer>
+
+<script>
+
+/* NAVBAR */
+function toggleMenu(){
+  document.getElementById("menu").classList.toggle("show");
+}
+
+function goHome(){
+  window.location.href = "index.html";
+}
+
+/* POPUPS */
+function openLogin(){
+  document.getElementById("loginPopup").classList.add("show");
+}
+
+function openRegister(){
+  document.getElementById("registerPopup").classList.add("show");
+}
+
+function outsideClick(e,id){
+  if(e.target.id === id){
+    document.getElementById(id).classList.remove("show");
+  }
+}
+
+/* SWITCH */
+function switchToRegister(){
+  document.getElementById("loginPopup").classList.remove("show");
+  openRegister();
+}
+
+function switchToLogin(){
+  document.getElementById("registerPopup").classList.remove("show");
+  openLogin();
+}
+
+/* BUTTON ACTIONS */
+function login(){
+  window.location.href="index.html";
+}
+
+function register(){
+  window.location.href="index.html";
+}
+
+const links = document.querySelectorAll(".menu a");
+
+links.forEach(link => {
+  if(link.href === window.location.href){
+    link.classList.add("active");
+  }
+});
+
+function showImage(img){
+  document.getElementById("popup").style.display="flex";
+  document.getElementById("popupImg").src = img.src;
+}
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pricing + Checkout</title>
+
+<style>
+body{
+  font-family:Inter;
+  background:#f3f5fb;
+  margin:0;
+}
+
+/* PRICING */
+.pricing{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  padding:40px;
+  flex-wrap:wrap;
+}
+
+.card{
+  width:260px;
+  background:#fff;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  overflow:hidden;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.header{
+  padding:15px;
+  text-align:center;
+  font-weight:bold;
+}
+
+.lite{background:#facc15;}
+.plus{background:#f43f5e;}
+.premium{background:#2dd4bf;}
+
+.price{
+  text-align:center;
+  padding:15px;
+  background:#eee;
+  font-size:18px;
+}
+
+.card ul{
+  padding:20px;
+}
+
+.card button{
+  margin:15px;
+  padding:10px;
+  width:80%;
+  border:none;
+  background:#2F5BEA;
+  color:#fff;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.card button:hover{
+  transform:scale(1.05);
+}
+
+/* POPUP */
+.popup{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.5);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+
+/* CHECKOUT */
+.popup-content{
+  background:#fff;
+  padding:20px;
+  width:350px;
+  border-radius:15px;
+}
+
+.payment-option{
+  padding:10px;
+  margin:10px 0;
+  border-radius:20px;
+  background:#ddd;
+  cursor:pointer;
+}
+
+.active-pay{
+  background:#5bc0be;
+}
+
+input{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+}
+
+.btn{
+  width:100%;
+  padding:12px;
+  background:#2F5BEA;
+  color:#fff;
+  border:none;
+  border-radius:10px;
+}
+
+/* SUCCESS */
+.success-box{
+  background:#fff;
+  padding:30px;
+  border-radius:20px;
+  width:600px;
+  max-width:90%;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.success-box h1{
+  font-size:28px;
+}
+
+.divider{
+  height:1px;
+  background:#ddd;
+  margin:20px 0;
+}
+
+.success-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:20px;
+  text-align:left;
+}
+
+.success-row span{
+  color:#2F5BEA;
+}
+
+.success-row button{
+  padding:12px 20px;
+  border:none;
+  background:#2F5BEA;
+  color:#fff;
+  border-radius:10px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PRICING -->
+<div class="pricing">
+
+<div class="card">
+<div class="header lite">Lite</div>
+<div class="price">$2.99</div>
+<ul><li>30 Employees</li></ul>
+<button onclick="openCheckout('Lite','$2.99')">Select Plan</button>
+</div>
+
+<div class="card">
+<div class="header plus">Plus</div>
+<div class="price">$4.99</div>
+<ul><li>60 Employees</li></ul>
+<button onclick="openCheckout('Plus','$4.99')">Select Plan</button>
+</div>
+
+<div class="card">
+<div class="header premium">Premium</div>
+<div class="price">$6.99</div>
+<ul><li>120 Employees</li></ul>
+<button onclick="openCheckout('Premium','$6.99')">Select Plan</button>
+</div>
+
+</div>
+
+<!-- CHECKOUT -->
+<div class="popup" id="checkout">
+<div class="popup-content">
+
+<h2>Checkout</h2>
+<p id="planName"></p>
+
+<div class="payment-option active-pay" onclick="selectPay('card',this)">Card</div>
+<div class="payment-option" onclick="selectPay('upi',this)">UPI</div>
+
+<div id="cardBox">
+<input placeholder="Card Number">
+<input placeholder="Expiry">
+<input placeholder="CVV">
+</div>
+
+<div id="upiBox" style="display:none;">
+<input placeholder="Enter UPI ID">
+</div>
+
+<button class="btn" onclick="pay()">Pay & Activate Membership</button>
+
+</div>
+</div>
+
+<!-- SUCCESS -->
+<div class="popup" id="success">
+<div class="success-box">
+
+<h1>Membership Activated</h1>
+<p>Your membership is now active and ready to use. Enjoy the benefits!</p>
+
+<div class="divider"></div>
+
+<div class="success-row">
+<div>
+<span>Membership ID</span>
+<h4 id="mid"></h4>
+</div>
+
+<div>
+<span>Valid Until</span>
+<h4 id="date"></h4>
+</div>
+
+<button onclick="goHome()">Go to Home</button>
+</div>
+
+</div>
+</div>
+
+<script>
+function openCheckout(plan,price){
+  document.getElementById("checkout").style.display="flex";
+  document.getElementById("planName").innerText=plan+" - "+price;
+}
+
+function selectPay(type,el){
+  document.querySelectorAll(".payment-option").forEach(e=>e.classList.remove("active-pay"));
+  el.classList.add("active-pay");
+
+  document.getElementById("cardBox").style.display=(type=="card")?"block":"none";
+  document.getElementById("upiBox").style.display=(type=="upi")?"block":"none";
+}
+
+function pay(){
+  document.getElementById("checkout").style.display="none";
+  document.getElementById("success").style.display="flex";
+
+  // dynamic id
+  document.getElementById("mid").innerText = "#"+Math.floor(Math.random()*1000000000);
+
+  // expiry date
+  let d = new Date();
+  d.setMonth(d.getMonth()+1);
+  document.getElementById("date").innerText = d.toDateString();
+}
+
+function goHome(){
+  window.location.href="index.html";
+}
+</script>
+
+</body>
+</html>

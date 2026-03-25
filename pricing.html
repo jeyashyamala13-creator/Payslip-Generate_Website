@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Payslip</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+  position:sticky;
+  top:0;
+  background:#dfe6ff;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 20px;
+  z-index:1000;
+}
+
+.logo img{
+  height:40px;
+}
+
+.menu{
+  display:flex;
+  gap:15px;
+}
+
+.menu a{
+  padding:8px 15px;
+  border-radius:8px;
+  text-decoration:none;
+  color:#333;
+  transition:0.3s;
+}
+
+.menu a:hover,
+.menu a.active{
+  background:#2F5BEA;
+  color:#fff;
+}
+
+.actions button{
+  padding:8px 18px;
+  border-radius:20px;
+  border:none;
+  cursor:pointer;
+  margin-left:10px;
+}
+
+.login{
+  border:1px solid #2F5BEA;
+  background:#fff;
+}
+
+.register{
+  background:#2F5BEA;
+  color:#fff;
+}
+
+.login:hover{
+  background:#2F5BEA;
+  color:#fff;
+}
+
+.register:hover{
+  background:#1d47c9;
+}
+
+/* HAMBURGER */
+.hamburger{
+  display:none;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* MOBILE NAV */
+@media(max-width:768px){
+  .menu{
+    position:absolute;
+    top:60px;
+    left:0;
+    width:100%;
+    background:#dfe6ff;
+    flex-direction:column;
+    display:none;
+    padding:20px;
+  }
+
+  .menu.show{
+    display:flex;
+  }
+
+  .actions{
+    display:none;
+  }
+
+  .hamburger{
+    display:block;
+  }
+}
+
+/* ================= POPUP ================= */
+/* POPUP */
+.popup{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+
+  display:none;
+
+  /* 🔥 IMPORTANT */
+  justify-content:center;
+  align-items:center;
+
+  z-index:2000;
+}
+
+/* SHOW CLASS */
+.popup.show{
+  display:flex;
+}
+
+.popup-content p{
+  font-size:12px;
+  color:#888;
+  margin:15px 0;
+  letter-spacing:1px;
+}
+
+.popup-content{
+  background:linear-gradient(#cfd6ec,#aab3d1);
+  padding:25px;
+  border-radius:15px;
+  width:320px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+.popup input{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:20px;
+  border:none;
+}
+
+.popup button{
+  width:100%;
+  padding:10px;
+  background:#2F5BEA;
+  color:white;
+  border:none;
+  border-radius:20px;
+}
+
+.switch{
+  margin-top:10px;
+  font-size:14px;
+}
+
+.switch span{
+  color:red;
+  cursor:pointer;
+}
+
+.social img{
+  width:18px !important;
+  height:18px;
+}
+
+/* SOCIAL FIX */
+.social{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-top:15px;
+}
+
+.social button{
+  width:auto !important; /* 🔥 override */
+  padding:10px 20px;
+  border-radius:25px;
+  background:#2F5BEA;
+  color:#fff;
+
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  box-shadow:0 5px 10px rgba(0,0,0,0.2);
+  transition:0.3s;
+}
+
+.social button:hover{
+  transform:translateY(-2px);
+}
+
+body{
+  font-family:Inter;
+  background:#f3f5fb;
+  margin:0;
+}
+
+/* PRICING */
+.pricing{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  padding:40px;
+  flex-wrap:wrap;
+}
+
+.card{
+  width:260px;
+  background:#fff;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  overflow:hidden;
+  transition:0.3s;
+}
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.header{padding:15px;text-align:center;font-weight:bold}
+.lite{background:#facc15}
+.plus{background:#f43f5e}
+.premium{background:#2dd4bf}
+
+.price{
+  text-align:center;
+  padding:15px;
+  background:#eee;
+}
+
+.card ul{padding:20px}
+
+.card button{
+  margin:15px;
+  padding:10px;
+  width:80%;
+  border:none;
+  background:#2F5BEA;
+  color:#fff;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* BUTTON HOVER */
+button{
+  transition:0.3s;
+}
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* PAYMENT BUTTON */
+.pay-option{
+  width:70%;
+  padding:18px;
+  border-radius:40px;
+  background:#e5e5e5;
+  margin:10px 0;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.pay-option:hover{
+  background:#dcdcdc;
+}
+
+.active{
+  background:#6fc1bf;
+}
+
+/* POPUP */
+.popup{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.5);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:15px;
+}
+
+/* CHECKOUT */
+.checkout-box{
+  background:#fff;
+  padding:25px;
+  width:900px;
+  max-width:100%;
+  border-radius:20px;
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.card-img{
+  width:260px;
+  border-radius:12px;
+}
+
+/* PAYMENT */
+.pay-option{
+  width:60%;
+  padding:16px;
+  border-radius:40px;
+  background:#e5e5e5;
+  margin:10px 0;
+  cursor:pointer;
+}
+.active{background:#6fc1bf}
+
+.form{
+  display:none; /* 👈 default hidden */
+  width:60%;
+}
+.form input{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+}
+
+/* BUTTON */
+.pay-btn{
+  margin-top:20px;
+  width:250px;
+  padding:12px;
+  background:#3b5bdb;
+  color:#fff;
+  border:none;
+  border-radius:10px;
+}
+
+/* SUCCESS */
+.success-box{
+  background:#fff;
+  padding:25px;
+  width:600px;
+  max-width:100%;
+  border-radius:20px;
+}
+
+/* divider */
+.divider{
+  height:1px;
+  background:#ddd;
+  margin:20px 0;
+}
+
+/* row layout */
+.success-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+  text-align:left;
+}
+
+/* details */
+.success-row div{
+  flex:1;
+}
+
+.success-row span{
+  color:#2F5BEA;
+  font-size:14px;
+}
+
+.success-row h4{
+  margin:5px 0;
+  font-size:16px;
+}
+
+/* FIX BUTTON SIZE */
+.success-row button{
+  padding:10px 18px;   /* 👈 smaller */
+  width:auto;          /* 👈 remove full width */
+  min-width:140px;
+  background:#3b5bdb;
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+/* ================= FOOTER ================= */
+
+.footer{
+  background:#3b2f8f;
+  padding:50px 80px;
+  color:#ff7b7b;
+}
+
+/* CONTAINER */
+.footer-container{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:40px;
+}
+
+/* LOGO */
+.logo img{
+  width:150px;
+}
+
+/* LIST */
+.footer-col ul{
+  list-style:none;
+}
+
+.footer-col ul li{
+  margin:8px 0;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+/* HOVER */
+.footer-col ul li:hover{
+  color:#fff;
+  transform:translateX(5px);
+}
+
+/* HEADINGS */
+.footer-col h3{
+  margin-bottom:10px;
+  color:#ff7b7b;
+}
+
+/* TEXT */
+.footer-col p{
+  color:#ffb3b3;
+  font-size:14px;
+}
+
+/* CENTER ALIGN */
+.center{
+  text-align:center;
+}
+
+/* SOCIAL ICONS */
+.social-icons{
+  margin-top:15px;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+}
+
+.social-icons i{
+  font-size:22px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+/* HOVER EFFECT 🔥 */
+.social-icons i:hover{
+  color:#fff;
+  transform:scale(1.2);
+}
+
+/* FOOTER MOBILE */
+@media(max-width:768px){
+  .footer-container{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+}
+
+@media(max-width:1024px){
+  .footer-container{
+    grid-template-columns:repeat(2,1fr);
+    text-align:center;
+  }
+}
+
+@media(max-width:600px){
+  .footer{
+    padding:40px 20px;
+  }
+
+  .footer-container{
+    grid-template-columns:1fr;
+  }
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+  .top{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .card-img{
+    width:200px;
+    margin-top:15px;
+  }
+
+  .pay-option{
+    width:100%;
+  }
+
+  .form{
+    width:100%;
+  }
+
+  .pay-btn{
+    width:100%;
+  }
+
+  .success-row{
+    flex-direction:column;
+    text-align:center;
+  }
+
+}
+
+@media(max-width:480px){
+
+  h1,h2{
+    font-size:20px;
+  }
+
+  .checkout-box{
+    padding:15px;
+  }
+
+  .success-box{
+    padding:15px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+  <!-- LOGO -->
+<div class="logo" onclick="goHome()">
+  <img src="images/logo_Payslip.png" alt="logo">
+</div>
+
+<!-- MENU -->
+<div class="menu" id="menu">
+  <a href="index.html">Home</a>
+  <a href="generator.html">Generator</a>
+  <a href="template.html">Template</a>
+  <a href="calculator.html">Calculator</a>
+  <a href="pricing.html">Pricing</a>
+</div>
+
+    <!-- Mobile buttons
+    <button class="login" onclick="openLogin()">Login</button>
+    <button class="register" onclick="openRegister()">Register</button>
+  </div> -->
+
+  <!-- ACTIONS (ONLY ONE TIME) -->
+<div class="actions">
+  <button class="login" onclick="openLogin()">Login</button>
+  <button class="register" onclick="openRegister()">Register</button>
+</div>
+
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+</div>
+
+<!-- LOGIN POPUP -->
+<div class="popup" id="loginPopup" onclick="outsideClick(event,'loginPopup')">
+  <div class="popup-content">
+    <h2>LOGIN</h2>
+
+    <input type="text" placeholder="Full Name">
+    <input type="password" placeholder="Password">
+
+    <button onclick="login()">LOGIN</button>
+
+    <p>OR CONTINUE</p>
+
+    <div class="social">
+      <button>
+        <img src="https://cdn-icons-png.flaticon.com/512/300/300221.png">
+        Google
+      </button>
+
+      <button>
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+        Facebook
+      </button>
+    </div>
+
+    <div class="switch">
+      Create account? <span onclick="switchToRegister()">Register Now</span>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER POPUP -->
+<div class="popup" id="registerPopup" onclick="outsideClick(event,'registerPopup')">
+  <div class="popup-content">
+    <h2>REGISTER</h2>
+
+    <input type="text" placeholder="Full Name">
+    <input type="password" placeholder="Password">
+    <input type="password" placeholder="Confirm Password">
+
+    <button onclick="register()">REGISTER</button>
+
+    <p>OR CONTINUE</p>
+
+    <div class="social">
+      <button>
+        <img src="https://cdn-icons-png.flaticon.com/512/300/300221.png">
+        Google
+      </button>
+
+      <button>
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+        Facebook
+      </button>
+    </div>
+
+    <div class="switch">
+      Already have account? <span onclick="switchToLogin()">Log In</span>
+    </div>
+  </div>
+</div>
+<!-- PRICING -->
+<div class="pricing">
+
+<div class="card">
+<div class="header lite">Lite</div>
+<div class="price">$2.99</div>
+<ul>
+  <li>30 Employees</li>
+  <li>Single User</li>
+  <li>Email 150 Payslips</li>
+  <li>Generate </b>Unlimited</b> Payslips</li>
+  <li>Add Company Logo</li>
+  <li>Add Year To Date</li>
+  <li>Bulk Email With One Click</li>
+  <li>Bulk Download With One Click</li>
+</ul>
+<button onclick="openCheckout('Lite','$2.99')">Select Plan</button>
+</div>
+
+<div class="card">
+<div class="header plus">Plus</div>
+<div class="price">$4.99</div>
+<ul>
+  <li>60 Employees</li>
+  <li>Single User</li>
+  <li>Email 300 Payslips</li>
+  <li>Generate <b>Unlimited</b> Payslips</li>
+  <li>Add Company Logo</li>
+  <li>Add Year To Date</li>
+  <li>Bulk Email With One Click</li>
+  <li>Bulk Download With One Click</li>
+</ul>
+<button onclick="openCheckout('Plus','$4.99')">Select Plan</button>
+</div>
+
+<div class="card">
+<div class="header premium">Premium</div>
+<div class="price">$6.99</div>
+<ul>
+  <li>120 Employees</li>
+  <li>Single User</li>
+  <li>Email 600 Payslips</li>
+  <li>Generate <b>Unlimited</b> Payslips</li>
+  <li>Add Company Logo</li>
+  <li>Add Year To Date</li>
+  <li>Bulk Email With One Click</li>
+  <li>Bulk Download With One Click</li>
+</ul>
+<button onclick="openCheckout('Premium','$6.99')">Select Plan</button>
+</div>
+
+</div>
+
+<!-- CHECKOUT POPUP -->
+<div class="popup" id="checkout">
+<div class="checkout-box">
+
+<div class="top">
+<div>
+<h2>Checkout</h2>
+<p id="planName"></p>
+</div>
+
+<img src="https://i.imgur.com/8Km9tLL.png" class="card-img">
+</div>
+
+<h3>Payment Method</h3>
+
+<div class="pay-option active" onclick="selectPay('card',this)">Credit / Debit Card</div>
+<div class="pay-option" onclick="selectPay('upi',this)">UPI Payment</div>
+
+<div id="cardForm" class="form">
+  <input placeholder="Card Number">
+  <input placeholder="Expiry">
+  <input placeholder="CVV">
+</div>
+
+<div id="upiForm" class="form">
+  <input placeholder="UPI ID">
+</div>
+
+<button class="pay-btn" onclick="pay()">Pay & Activate Membership</button>
+
+</div>
+</div>
+
+<!-- SUCCESS POPUP -->
+<div class="popup" id="success">
+<div class="success-box">
+
+<h2>Membership Activated</h2>
+<p>Your membership is active</p>
+
+<div class="divider"></div>
+
+<div class="success-row">
+<div>
+<span>Membership ID</span>
+<h4 id="mid"></h4>
+</div>
+
+<div>
+<span>Valid Until</span>
+<h4 id="date"></h4>
+</div>
+
+<button onclick="goHome()">Go Home</button>
+</div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- LOGO + LINKS -->
+    <div class="footer-col">
+      <div class="logo">
+        <img src="images/logo_Payslip.png">
+      </div>
+
+      <ul>
+        <li>Generator</li>
+        <li>Template</li>
+        <li>Calculator</li>
+        <li>Pricing</li>
+        <li>Guide</li>
+      </ul>
+    </div>
+
+    <!-- TERMS -->
+    <div class="footer-col">
+      <ul>
+        <li>Terms of Services</li>
+        <li>Privacy Policy</li>
+        <li>Disclaimer</li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <ul>
+        <li>Contact Us</li>
+        <li>Android App</li>
+        <li>iOS App</li>
+        <li>Changelog</li>
+      </ul>
+    </div>
+
+    <!-- EMAIL -->
+    <div class="footer-col center">
+      <h3>Email</h3>
+      <p>payslip@gmail.com</p>
+    </div>
+
+    <!-- ADDRESS + SOCIAL -->
+    <div class="footer-col center">
+      <h3>Address</h3>
+      <p>
+        123, east street, sd mahal<br>
+        First floor, chennai 0001<br>
+        6352419874
+      </p>
+
+      <h3>Social</h3>
+
+      <div class="social-icons">
+        <i class="fa-brands fa-facebook-f"></i>
+        <i class="fa-brands fa-x-twitter"></i>
+        <i class="fa-brands fa-youtube"></i>
+        <i class="fa-brands fa-instagram"></i>
+      </div>
+    </div>
+
+  </div>
+
+</footer>
+
+<script>
+
+/* NAVBAR */
+function toggleMenu(){
+  document.getElementById("menu").classList.toggle("show");
+}
+
+function goHome(){
+  window.location.href = "index.html";
+}
+
+/* POPUPS */
+function openLogin(){
+  document.getElementById("loginPopup").classList.add("show");
+}
+
+function openRegister(){
+  document.getElementById("registerPopup").classList.add("show");
+}
+
+function outsideClick(e,id){
+  if(e.target.id === id){
+    document.getElementById(id).classList.remove("show");
+  }
+}
+
+/* SWITCH */
+function switchToRegister(){
+  document.getElementById("loginPopup").classList.remove("show");
+  openRegister();
+}
+
+function switchToLogin(){
+  document.getElementById("registerPopup").classList.remove("show");
+  openLogin();
+}
+
+/* BUTTON ACTIONS */
+function login(){
+  window.location.href="index.html";
+}
+
+function register(){
+  window.location.href="index.html";
+}
+
+const links = document.querySelectorAll(".menu a");
+
+links.forEach(link => {
+  if(link.href === window.location.href){
+    link.classList.add("active");
+  }
+});
+
+/* POPUP OPEN */
+function openCheckout(plan,price){
+  document.getElementById("checkout").style.display="flex";
+  document.getElementById("planName").innerText=plan+" - "+price;
+}
+
+/* PAYMENT TOGGLE */
+function selectPay(type,el){
+
+  document.querySelectorAll('.pay-option')
+    .forEach(e=>e.classList.remove('active'));
+
+  el.classList.add('active');
+
+  document.getElementById('cardForm').style.display='none';
+  document.getElementById('upiForm').style.display='none';
+
+  if(type==='card'){
+    document.getElementById('cardForm').style.display='block';
+  }else{
+    document.getElementById('upiForm').style.display='block';
+  }
+}
+
+/* PAY */
+function pay(){
+  document.getElementById("checkout").style.display="none";
+  document.getElementById("success").style.display="flex";
+
+  document.getElementById("mid").innerText="#"+Math.floor(Math.random()*1000000000);
+
+  let d=new Date();
+  d.setMonth(d.getMonth()+1);
+  document.getElementById("date").innerText=d.toDateString();
+}
+
+/* GO HOME */
+function goHome(){
+  window.location.href="index.html";
+}
+
+/* CLICK OUTSIDE CLOSE */
+window.onclick = function(e){
+
+  let checkout = document.getElementById("checkout");
+  let success = document.getElementById("success");
+
+  if(e.target === checkout){
+    checkout.style.display="none";
+  }
+
+  if(e.target === success){
+    success.style.display="none";
+  }
+}
+
+</script>
+
+</body>
+</html>

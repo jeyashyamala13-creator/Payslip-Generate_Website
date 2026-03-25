@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payslip</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+/* NAVBAR */
+.navbar{
+  position:sticky;
+  top:0;
+  background:#dfe6ff;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 20px;
+  z-index:1000;
+}
+
+.logo img{
+  height:40px;
+  cursor:pointer;
+}
+
+.menu{
+  display:flex;
+  gap:15px;
+}
+
+/* HOVER EFFECT 🔥 */
+.menu a:hover{
+  background:#2F5BEA;
+  color:#fff;
+}
+
+
+/* MENU STYLE */
+.menu a{
+  text-decoration:none;
+  padding:8px 15px;
+  border-radius:8px;
+  color:#333;
+  transition:0.3s;
+}
+
+.menu a.active{
+  background:#2F5BEA;
+  color:#fff;
+}
+
+.actions button{
+  margin-left:10px;
+  padding:8px 18px;
+  border-radius:20px;
+  border:none;
+  cursor:pointer;
+}
+
+.login{
+  border:1px solid #2F5BEA;
+  background:white;
+}
+
+.register{
+  background:#2F5BEA;
+  color:white;
+}
+
+/* LOGIN HOVER */
+.login:hover{
+  background:#2F5BEA;
+  color:#fff;
+  transition:0.3s;
+}
+
+/* REGISTER HOVER */
+.register:hover{
+  background:#1d47c9;
+  transition:0.3s;
+}
+
+.actions button{
+  transition:0.3s;
+}
+
+/* CLICK EFFECT */
+.actions button:active{
+  transform:scale(0.95);
+}
+
+/* HAMBURGER */
+.hamburger{
+  display:none;
+  font-size:22px;
+  cursor:pointer;
+}
+
+
+/* SOCIAL BUTTONS */
+.social{
+  display:flex;
+  justify-content:space-between;
+  margin-top:15px;
+  gap:10px; 
+}
+
+.social button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 10px rgba(0,0,0,0.2);
+  transition:0.3s;
+}
+
+.social button{
+  width:48%;
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  background:#fff;
+  cursor:pointer;
+  box-shadow:0 3px 6px rgba(0,0,0,0.2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+
+.social img{
+  width:18px;
+  height:18px;
+}
+
+/* HERO SECTION */
+.hero{
+  display:flex;
+  align-items:center;
+  justify-content:center; 
+  gap:40px; 
+  padding:60px 120px;
+  background:#f4f6fb;
+  /* max-width:1200px;
+  margin:auto; */
+}
+
+/* IMAGE */
+.hero-img img{
+  width:520px; /* 🔥 image bigger */
+  border-radius:20px;
+  box-shadow:0 15px 25px rgba(0,0,0,0.2);
+}
+
+/* TEXT */
+.hero-text{
+  max-width:500px;
+}
+
+/* SMALL TEXT */
+.sub{
+  color:#666;
+  font-size:18px;
+  margin-bottom:10px;
+}
+
+/* MAIN HEADING */
+.hero-text h1{
+  font-size:52px; /* 🔥 little bigger */
+  line-height:1.2;
+  margin-bottom:20px;
+}
+
+.blue{
+  color:#2F5BEA;
+}
+
+.purple{
+  color:#8b5cf6;
+}
+
+/* DESCRIPTION */
+.desc{
+  color:#555;
+  line-height:1.6;
+}
+
+/* SECTION */
+.features{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:30px;
+  padding:60px 120px;
+  background:#f4f6fb;
+}
+
+/* CARD */
+.card{
+  background:#aeb8e6;
+  padding:30px 20px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 10px 15px rgba(0,0,0,0.2);
+  transition:0.3s;
+}
+
+/* IMAGE */
+.card img{
+  width:120px;
+  margin-bottom:15px;
+}
+
+/* TITLE */
+.card h3{
+  margin-bottom:10px;
+  font-size:20px;
+}
+
+/* TEXT */
+.card p{
+  color:#333;
+  font-size:14px;
+  line-height:1.5;
+}
+
+/* 🔥 HOVER EFFECT */
+.card:hover{
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 20px 25px rgba(0,0,0,0.3);
+}
+
+/* IMAGE HOVER */
+.card:hover img{
+  transform:scale(1.1);
+  transition:0.3s;
+}
+
+/*  PRICE COMPARISON SECTION */
+
+.pricing{
+  padding:60px 120px;
+  background:#f4f6fb;
+  text-align:center;
+}
+
+/* TITLE */
+.pricing h2{
+  font-size:40px;
+  margin-bottom:30px;
+  color:#2d2d5f;
+}
+
+/* TABLE */
+.table{
+  background:#fff;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* ROW */
+.row{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  padding:15px;
+  border-bottom:1px solid #eee;
+  align-items:center;
+}
+
+/* HEADER */
+.header{
+  background:#d7d3e8;
+  font-weight:600;
+}
+
+/* ICONS */
+.tick{
+  color:green;
+  font-size:20px;
+}
+
+.cross{
+  color:red;
+  font-size:20px;
+}
+
+/* BUTTON ROW */
+.btn-row{
+  border:none;
+  padding:20px;
+}
+
+/* BUTTONS */
+.free-btn{
+  background:#facc15;
+  border:none;
+  padding:10px 20px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.pro-btn{
+  background:#2F5BEA;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+/* 🔥 HOVER EFFECT */
+.free-btn:hover{
+  background:#eab308;
+  transform:scale(1.05);
+}
+
+.pro-btn:hover{
+  background:#1d47c9;
+  transform:scale(1.05);
+}
+
+/* ROW HOVER */
+.row:hover{
+  background:#f9f9ff;
+}
+
+
+/* DEMO SECTION */
+.demo{
+  padding:60px 120px;
+  background:#f4f6fb;
+  text-align:center;
+}
+
+.demo h2{
+  font-size:36px;
+  margin-bottom:30px;
+  color:#2d2d5f;
+}
+
+/* VIDEO BOX */
+.video-box{
+  background:#111;
+  padding:20px;
+  border-radius:25px;
+  display:inline-block;
+}
+
+/* HEADER */
+.video-header{
+  background:#d1d5db;
+  padding:10px;
+  border-radius:15px 15px 0 0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.dot{
+  width:15px;
+  height:15px;
+  background:#9ca3af;
+  border-radius:50%;
+}
+
+.video-header p{
+  font-size:14px;
+  color:#333;
+}
+
+/* VIDEO AREA */
+.video-content{
+  background:#ccc;
+  border-radius:0 0 15px 15px;
+  overflow:hidden;
+}
+
+/* VIDEO */
+.video-content iframe{
+  width:700px;
+  height:400px;
+  border:none;
+}
+
+/* FAQ SECTION */
+.faq{
+  padding:60px 120px;
+  background:#f4f6fb;
+}
+
+.faq h2{
+  text-align:center;
+  font-size:36px;
+  margin-bottom:30px;
+  color:#2d2d5f;
+}
+
+/* BOX */
+.faq-box{
+  max-width:900px;
+  margin:auto;
+}
+
+/* ITEM */
+.faq-item{
+  background:#fff;
+  margin-bottom:10px;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+/* QUESTION */
+.faq-question{
+  padding:15px 20px;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-weight:500;
+}
+
+/* ANSWER */
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  padding:0 20px;
+  background:#f9f9ff;
+  transition:0.3s ease;
+}
+
+/* ACTIVE STATE */
+.faq-item.active .faq-answer{
+  max-height:150px;
+  padding:15px 20px;
+}
+
+/* ARROW ROTATE */
+.faq-item.active span{
+  transform:rotate(180deg);
+}
+
+/* FOOTER */
+.footer{
+  background:#3b2f8f;
+  padding:50px 80px;
+  color:#ff7b7b;
+}
+
+/* CONTAINER */
+.footer-container{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:40px;
+}
+
+/* LOGO */
+.logo img{
+  width:150px;
+  margin-bottom:15px;
+}
+
+/* LIST */
+.footer-col ul{
+  list-style:none;
+}
+
+.footer-col ul li{
+  margin:8px 0;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+/* HOVER */
+.footer-col ul li:hover{
+  color:#fff;
+  transform:translateX(5px);
+}
+
+/* HEADINGS */
+.footer-col h3{
+  margin-bottom:10px;
+  color:#ff7b7b;
+}
+
+/* TEXT */
+.footer-col p{
+  color:#ffb3b3;
+  font-size:14px;
+}
+
+/* CENTER ALIGN */
+.center{
+  text-align:center;
+}
+
+/* SOCIAL ICONS */
+.social-icons{
+  margin-top:15px;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+}
+
+.social-icons i{
+  font-size:22px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+/* HOVER EFFECT 🔥 */
+.social-icons i:hover{
+  color:#fff;
+  transform:scale(1.2);
+}
+
+/* .social-icons i{
+  background:#ff7b7b;
+  color:#3b2f8f;
+  padding:10px;
+  border-radius:50%;
+} */
+
+/* MOBILE */
+@media(max-width:768px){
+  .menu{
+    position:absolute;
+    top:60px;
+    left:0;
+    width:100%;
+    background:#dfe6ff;
+    flex-direction:column;
+    display:none;
+    padding:20px;
+  }
+
+  .menu.show{
+    display:flex;
+  }
+
+  .actions{
+    display:none;
+  }
+
+  .hamburger{
+    display:block;
+  }
+
+  .hero{
+    flex-direction:column;
+    padding:40px 20px;
+    gap:20px;
+  }
+
+  .hero-img img{
+    width:100%;
+  }
+
+  .hero-text h1{
+    font-size:36px;
+  }
+
+  .pricing{
+    padding:40px 20px;
+  }
+
+  .row{
+    grid-template-columns:1fr;
+    text-align:left;
+    gap:5px;
+  }
+
+  .header{
+    display:none;
+  }
+.demo{
+    padding:40px 20px;
+  }
+
+  .video-content iframe{
+    width:100%;
+    height:250px;
+  }
+  .faq{
+    padding:40px 20px;
+  }
+
+}
+
+@media(max-width:1024px){
+  .features{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .footer-container{
+    grid-template-columns:repeat(2,1fr);
+    text-align:center;
+  }
+}
+
+@media(max-width:600px){
+  .features{
+    grid-template-columns:1fr;
+    padding:40px 20px;
+  }
+
+   .footer{
+    padding:40px 20px;
+  }
+
+  .footer-container{
+    grid-template-columns:1fr;
+  }
+}
+
+/* POPUP */
+.popup{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.4);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+
+.popup-content p{
+  font-size:12px;
+  color:#888;
+  margin:15px 0;
+  letter-spacing:1px;
+}
+
+.popup-content{
+  background:linear-gradient(#cfd6ec,#aab3d1);
+  padding:30px;
+  border-radius:10px;
+  width:300px;
+  text-align:center;
+}
+
+.popup input{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:20px;
+  border:none;
+}
+
+.popup button{
+  width:100%;
+  padding:10px;
+  background:#2F5BEA;
+  color:white;
+  border:none;
+  border-radius:20px;
+}
+
+.switch{
+  margin-top:10px;
+  font-size:14px;
+}
+
+.switch span{
+  color:red;
+  cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+  <!-- LOGO -->
+<div class="logo" onclick="goHome()">
+  <img src="images/logo_Payslip.png" alt="logo">
+</div>
+
+<!-- MENU -->
+<div class="menu" id="menu">
+  <a href="index.html" class="active">Home</a>
+  <a href="generator.html">Generator</a>
+  <a href="template.html">Template</a>
+  <a href="calculator.html">Calculator</a>
+  <a href="pricing.html">Pricing</a>
+</div>
+
+    <!-- Mobile buttons
+    <button class="login" onclick="openLogin()">Login</button>
+    <button class="register" onclick="openRegister()">Register</button>
+  </div> -->
+
+  <!-- ACTIONS (ONLY ONE TIME) -->
+<div class="actions">
+  <button class="login" onclick="openLogin()">Login</button>
+  <button class="register" onclick="openRegister()">Register</button>
+</div>
+
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+</div>
+
+<!-- LOGIN POPUP -->
+<div class="popup" id="loginPopup" onclick="outsideClick(event,'loginPopup')">
+  <div class="popup-content">
+    <h2>LOGIN</h2>
+
+    <input type="text" placeholder="Full Name">
+    <input type="password" placeholder="Password">
+
+    <button onclick="login()">LOGIN</button>
+
+    <p>OR CONTINUE</p>
+
+    <div class="social">
+      <button>
+        <img src="https://cdn-icons-png.flaticon.com/512/300/300221.png">
+        Google
+      </button>
+
+      <button>
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+        Facebook
+      </button>
+    </div>
+
+    <div class="switch">
+      Create account? <span onclick="switchToRegister()">Register Now</span>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER POPUP -->
+<div class="popup" id="registerPopup" onclick="outsideClick(event,'registerPopup')">
+  <div class="popup-content">
+    <h2>REGISTER</h2>
+
+    <input type="text" placeholder="Full Name">
+    <input type="password" placeholder="Password">
+    <input type="password" placeholder="Confirm Password">
+
+    <button onclick="register()">REGISTER</button>
+
+    <p>OR CONTINUE</p>
+
+    <div class="social">
+      <button>
+        <img src="https://cdn-icons-png.flaticon.com/512/300/300221.png">
+        Google
+      </button>
+
+      <button>
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+        Facebook
+      </button>
+    </div>
+
+    <div class="switch">
+      Already have account? <span onclick="switchToLogin()">Log In</span>
+    </div>
+  </div>
+</div>
+
+<section class="hero">
+
+  <!-- LEFT IMAGE -->
+  <div class="hero-img">
+    <img src="images/hero sec.png" alt="hero">
+  </div>
+
+  <!-- RIGHT TEXT -->
+  <div class="hero-text">
+    <p class="sub">Create payslip make simple</p>
+
+    <h1>
+      <span class="blue">Automation</span><br>
+      <span class="purple">Customizable</span><br>
+      <span class="blue">Simplified</span>
+    </h1>
+
+    <p class="desc">
+      No Payroll or HR experience? No problem. Payslip enables you to customize your own design,
+      add relevant custom fields, and generate pdf payslips that’s easy to send, print and download.
+    </p>
+  </div>
+
+</section>
+
+
+<section class="features">
+
+  <div class="card">
+    <img src="images/flexible field.png">
+    <h3>Flexible Field</h3>
+    <p>Create your own custom field name and value with no fixed fields.</p>
+  </div>
+
+  <div class="card">
+    <img src="images/custom styling.png">
+    <h3>Custom Styling</h3>
+    <p>Payslips by design. Choose your own layout, font, alignment and more!</p>
+  </div>
+
+  <div class="card">
+    <img src="images/auto generate.png">
+    <h3>Auto Generate</h3>
+    <p>No more busy work. Payslips are auto-generated for all employees.</p>
+  </div>
+
+  <div class="card">
+    <img src="images/email & dowload.png">
+    <h3>Email & Download</h3>
+    <p>Go paperless with email payslips or download and print anytime.</p>
+  </div>
+
+  <div class="card">
+    <img src="images/pay period.png">
+    <h3>Pay Period</h3>
+    <p>Monthly, Weekly, Bi Weekly and Semi Monthly payslips</p>
+  </div>
+
+  <div class="card">
+    <img src="images/unlimited payslips.png">
+    <h3>Unlimited Payslips</h3>
+    <p>Generate as many payslips as you need.</p>
+  </div>
+
+  <div class="card">
+    <img src="images/multi languages.png">
+    <h3>Multi Language</h3>
+    <p>Generate payslips in up to 60 languages.</p>
+  </div>
+
+  <div class="card">
+    <img src="images/Accessible anywhere.png">
+    <h3>Accessible Anywhere</h3>
+    <p>Desktop, tablet or phone access 24/7.</p>
+  </div>
+
+</section>
+
+<!-- Price Comparison -->
+
+<section class="pricing">
+
+  <h2>GO PRO</h2>
+
+  <div class="table">
+
+    <!-- HEADER -->
+    <div class="row header">
+      <div>Feature</div>
+      <div>Free</div>
+      <div>Pro</div>
+    </div>
+
+    <!-- ROWS -->
+    <div class="row">
+      <div>Add Employees</div>
+      <div>0</div>
+      <div>120</div>
+    </div>
+
+    <div class="row">
+      <div>Download Unlimited Payslip</div>
+      <div class="tick">✔</div>
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="row">
+      <div>Email Payslips</div>
+      <div class="cross">✖</div>
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="row">
+      <div>Add Company Logo</div>
+      <div class="cross">✖</div>
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="row">
+      <div>Save Custom Payslip</div>
+      <div class="cross">✖</div>
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="row">
+      <div>View Previous and Next Periods</div>
+      <div class="cross">✖</div>
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="row">
+      <div>Auto Generate Values</div>
+      <div class="cross">✖</div>
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="row">
+      <div>Encrypt Payslip PDFs</div>
+      <div class="cross">✖</div>
+      <div class="tick">✔</div>
+    </div>
+
+    <!-- BUTTON ROW -->
+    <div class="row btn-row">
+      <div></div>
+      <div><button class="free-btn">Try Now</button></div>
+      <div><button class="pro-btn">Try Now</button></div>
+    </div>
+
+  </div>
+
+</section>
+
+ <!-- DEMO -->
+
+<section class="demo">
+
+  <h2>Simple Live Demo</h2>
+
+  <div class="video-box">
+
+    <!-- TOP BAR -->
+    <div class="video-header">
+      <div class="dot"></div>
+      <p>Create Payslip In Minute</p>
+    </div>
+
+    <!-- VIDEO -->
+    <div class="video-content">
+      <iframe 
+        src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
+        frameborder="0"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FAQ -->
+
+<section class="faq">
+
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-box">
+
+    <div class="faq-item">
+      <div class="faq-question">
+        What size organizations can use your app?
+        <span>⌄</span>
+      </div>
+      <div class="faq-answer">
+        Our app can be used by startups, small businesses, and large enterprises.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        Do I have to install any software?
+        <span>⌄</span>
+      </div>
+      <div class="faq-answer">
+        No, it is fully web-based. You can use it directly from your browser.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        Payslip pdf language supported lists
+        <span>⌄</span>
+      </div>
+      <div class="faq-answer">
+        We support up to 60+ languages for payslip generation.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        Can I add multiple companies?
+        <span>⌄</span>
+      </div>
+      <div class="faq-answer">
+        Yes, you can manage multiple companies in one account.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        Do I need to print my payslip on special paper?
+        <span>⌄</span>
+      </div>
+      <div class="faq-answer">
+        No, you can print on normal A4 paper or use digital PDF.
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- Footer -->
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- LOGO + LINKS -->
+    <div class="footer-col">
+      <div class="logo">
+        <img src="images/logo_Payslip.png">
+      </div>
+
+      <ul>
+        <li>Generator</li>
+        <li>Template</li>
+        <li>Calculator</li>
+        <li>Pricing</li>
+        <li>Guide</li>
+      </ul>
+    </div>
+
+    <!-- TERMS -->
+    <div class="footer-col">
+      <ul>
+        <li>Terms of Services</li>
+        <li>Privacy Policy</li>
+        <li>Disclaimer</li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <ul>
+        <li>Contact Us</li>
+        <li>Android App</li>
+        <li>iOS App</li>
+        <li>Changelog</li>
+      </ul>
+    </div>
+
+    <!-- EMAIL -->
+    <div class="footer-col center">
+      <h3>Email</h3>
+      <p>payslip@gmail.com</p>
+    </div>
+
+    <!-- ADDRESS + SOCIAL -->
+    <div class="footer-col center">
+      <h3>Address</h3>
+      <p>
+        123, east street, sd mahal<br>
+        First floor, chennai 0001<br>
+        6352419874
+      </p>
+
+      <h3>Social</h3>
+
+      <div class="social-icons">
+        <i class="fa-brands fa-facebook-f"></i>
+        <i class="fa-brands fa-x-twitter"></i>
+        <i class="fa-brands fa-youtube"></i>
+        <i class="fa-brands fa-instagram"></i>
+      </div>
+    </div>
+
+  </div>
+
+</footer>
+
+<script>
+
+/* NAVBAR */
+function toggleMenu(){
+  document.getElementById("menu").classList.toggle("show");
+}
+
+function goHome(){
+  window.location.href = "index.html";
+}
+
+/* POPUPS */
+function openLogin(){
+  document.getElementById("loginPopup").style.display="flex";
+}
+
+function openRegister(){
+  document.getElementById("registerPopup").style.display="flex";
+}
+
+function outsideClick(e,id){
+  if(e.target.id === id){
+    document.getElementById(id).style.display="none";
+  }
+}
+
+/* SWITCH */
+function switchToRegister(){
+  document.getElementById("loginPopup").style.display="none";
+  openRegister();
+}
+
+function switchToLogin(){
+  document.getElementById("registerPopup").style.display="none";
+  openLogin();
+}
+
+/* BUTTON ACTIONS */
+function login(){
+  window.location.href="index.html";
+}
+
+function register(){
+  window.location.href="index.html";
+}
+
+const links = document.querySelectorAll(".menu a");
+
+links.forEach(link => {
+  if(link.href === window.location.href){
+    link.classList.add("active");
+  }
+});
+
+const items = document.querySelectorAll(".faq-item");
+
+items.forEach(item => {
+  item.addEventListener("click", () => {
+
+    // close others (optional)
+    items.forEach(el => {
+      if(el !== item){
+        el.classList.remove("active");
+      }
+    });
+
+    // toggle current
+    item.classList.toggle("active");
+
+  });
+});
+
+</script>
+
+</body>
+</html>

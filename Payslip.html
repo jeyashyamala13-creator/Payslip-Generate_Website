@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payslip Generator</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+body{
+  font-family: Arial;
+  background:#f4f4f4;
+  padding:20px;
+}
+.container{
+  max-width:500px;
+  margin:auto;
+  background:white;
+  padding:20px;
+  border-radius:10px;
+}
+input, button{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+}
+button{
+  background:#007bff;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+#output{
+  background:#eef;
+  padding:15px;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Payslip Generator</h2>
+
+  <input type="text" id="name" placeholder="Employee Name">
+  <input type="number" id="basic" placeholder="Basic Salary">
+
+  <button onclick="generatePayslip()">Generate Payslip</button>
+  <button onclick="downloadPDF()">Download PDF</button>
+
+  <div id="output"></div>
+</div>
+
+<script>
+    let payslipText = "";
+
+function generatePayslip(){
+
+  let name = document.getElementById("name").value;
+  let basic = Number(document.getElementById("basic").value);
+
+  if(name === "" || basic === 0){
+    alert("Please fill all details");
+    return;
+  }
+
+  // Salary calculations
+  let hra = basic * 0.20;
+  let da = basic * 0.10;
+  let pf = basic * 0.08;
+
+  let gross = basic + hra + da;
+  let net = gross - pf;
+
+  payslipText = `
+  Employee Name: ${name} <br>
+  Basic Salary: ₹${basic} <br>
+  HRA (20%): ₹${hra} <br>
+  DA (10%): ₹${da} <br>
+  PF (8%): ₹${pf} <br>
+  <hr>
+  <b>Net Salary: ₹${net}</b>
+  `;
+
+  document.getElementById("output").innerHTML = payslipText;
+}
+</script>
+
+</body>
+</html>
